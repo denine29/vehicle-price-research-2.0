@@ -2,7 +2,7 @@
 
 > 市场码 BR · 26 段 · 品牌：Agrale / Effa Motors / Ram / Troller / Jeep / MINI / BMW / Audi / Porsche / Avatr / Aston Martin / Mercedes-Benz / Honda / Peugeot / Volkswagen / Toyota / Ford / GAC / Aion / Hyptec / BYD / Fiat / ZEEKR / Geely / Land Rover / JAC Motors / Jaguar / Ferrari
 > 返回索引 [../sites.md](../sites.md)（含通用方法 / 止损判定 / 集团级套路）
-> 最后实测：2026-11-17 · 文中接口参数 / token / 车型 id 均为当时实测值，必须现取
+> 最后实测：2026-12-02 · 文中接口参数 / token / 车型 id 均为当时实测值，必须现取
 
 ## 巴西跨品牌规则（2026-11-18 首批 41 份成品复盘）
 

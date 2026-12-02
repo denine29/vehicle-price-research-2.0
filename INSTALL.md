@@ -50,7 +50,7 @@ cp -r vehicle-price-research ~/.claude/skills/
 vehicle-price-research/
 ├── SKILL.md                     主规则：格式 / 口径 / 流程 / 反爬按症状查表（A–E 五组）
 ├── INSTALL.md                   本文件
-├── examples/                    ★ 5 份现行规范样例（双 sheet）+ legacy/ 7 份历史单 sheet + README
+├── examples/                    ★ 6 份现行规范样例（双 sheet）+ legacy/ 7 份历史单 sheet + README
 ├── references/
 │   ├── sites.md                 索引 + 通用方法 + 止损判定（按市场分段读）
 │   ├── sites/                   分市场详段（清单见 _map.json）+ _template.md
@@ -67,14 +67,14 @@ vehicle-price-research/
     ├── update_sites_meta.js     ★ 知识库元信息同步（段数/品牌清单/_map.json 哈希，不动正文）
     ├── check_sites.js           ★ 知识库一致性检查：`node check_sites.js`（索引/段数/围栏/哈希）
     ├── verify_xlsx.js          ★ 成品回读校验（结构 + 年款/日期格式 + 与 rows.json 逐行比对）
-    ├── verify_dir.js           ★ 交付目录级校验（同品牌多文件 / _vN / 重复交付）
+    ├── verify_dir.js           ★ 交付目录级校验（同品牌×市场多文件 / _vN / 重复交付）
     ├── collect_year_evidence.js / build_year_basis.js / selftest_year_evidence.js  实验性年款工具（非稳定门槛）
     └── format_output.py         旧版生成器（单 sheet / 仅欧元），已被 write_xlsx.js 取代
 ```
 
 ## examples/ 里有什么
 
-先看 **5 份现行规范**（8 列 + 年款依据 7 列，可逐项对照）；`legacy/` 里是 7 份历史单 sheet 样例，只看主表写法。
+先看 **6 份现行规范**（8 列 + 年款依据 7 列，可逐项对照）；`legacy/` 里是 7 份历史单 sheet 样例，只看主表写法。
 
 | 文件 | 条数 | 看点 |
 |---|---|---|
@@ -83,6 +83,7 @@ vehicle-price-research/
 | `Mazda_FR` | 123 | **现行规范**；欧元点千分位；2026/2027 双年款；型号名原样并入动力/变速箱/驱动 |
 | `Mercedes-Benz_BR` | 36 | **现行规范**；BRL 点千分位 `139.990,00`；2025/2026/2027 并售 + 3 条官网无年款；`ano/modelo` 归一（`26/27→2027`） |
 | `Kia_AU` | 98 | **现行规范**；澳元上路价保留分（`--money comma2`）；年款取车型页标题（`2026 Kia …`）；22 组年款依据 |
+| `Kia_UK` | 122 | **现行规范**；官网 `Starting From` 取 OTR £，不取 Retail/Grant；9 条 `未核实`；20 组年款依据 |
 | `legacy/Mercedes-Benz_UK` | 403 | 规模上限；同名车系按动力拆分（`CLA` / `CLA Electric`） |
 | `legacy/Skoda_UK` | 133 | 全量 `MY2027`；五种动力并存 |
 | `legacy/Ford_UK` | 129 | 48V 轻混归 **MHEV**；价格来自官方 PDF |

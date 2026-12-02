@@ -4,7 +4,7 @@
 用法: node verify_dir.js <交付目录>
 
 查的是「单文件校验永远发现不了」的问题：
-  1) 同一品牌出现多份文件（_v2/_v3、同日重抓、多日期）
+  1) 同一品牌×市场出现多份文件（_v2/_v3、同日重抓、多日期）；不同市场不算重复
   2) 文件名不合规（缺 _官网价_ / 带 _vN / 独立「年款」单表）
   3) 行集包含：A 的「品牌|车型|型号」全部出现在 B 里（集团汇总表 ⊃ 子品牌表等重复交付）
   4) 工作簿缺「官网价」或「年款依据」sheet
@@ -73,20 +73,24 @@ const cellText = c => {
     const fn = /_(\d{8})(?:_v\d+)?\.xlsx$/i.exec(f);
     if (!dates.size) errs.push(`${f}: 数据日期为空`);
     else if (fn && !dates.has(fn[1])) errs.push(`${f}: 数据日期 ${[...dates][0]} ≠ 文件名 ${fn[1]}`);
-    info.push({ f, rows, brands, keys });
+    info.push({ f, rows, brands, keys, market: (/_([A-Z]{2})_官网价_/i.exec(f) || [, 'UNKNOWN'])[1].toUpperCase() });
   }
 
-  // 同品牌多文件
-  const byBrand = new Map();
+  // 同一品牌×市场才允许唯一一份；同品牌不同市场（如 Kia_AU / Kia_UK）不算重复
+  const byBrandMarket = new Map();
   for (const it of info) for (const b of it.brands) {
-    if (!byBrand.has(b)) byBrand.set(b, []);
-    byBrand.get(b).push(it.f);
+    const k = `${b}||${it.market}`;
+    if (!byBrandMarket.has(k)) byBrandMarket.set(k, []);
+    byBrandMarket.get(k).push(it.f);
   }
-  for (const [b, list] of byBrand) if (list.length > 1) errs.push(`品牌「${b}」有 ${list.length} 份文件: ${list.join(' / ')}`);
+  for (const [k, list] of byBrandMarket) if (list.length > 1) {
+    const [b, market] = k.split('||');
+    errs.push(`品牌「${b}」市场「${market}」有 ${list.length} 份文件: ${list.join(' / ')}`);
+  }
 
-  // 行集包含（跨文件重复交付）
+  // 行集包含只在同一市场内判断，避免跨市场同名车型误报
   for (let i = 0; i < info.length; i++) for (let j = 0; j < info.length; j++) {
-    if (i === j) continue;
+    if (i === j || info[i].market !== info[j].market) continue;
     const A = info[i], B = info[j];
     if (A.keys.size < 2 || A.keys.size > B.keys.size) continue;
     let sub = true;
@@ -98,8 +102,8 @@ const cellText = c => {
   }
 
   for (const it of info) console.log(String(it.rows).padStart(3) + ' 行 · ' + [...it.brands].join(',') + '  ' + it.f);
-  console.log(`\n目录: ${abs}\n文件 ${files.length} 个 · 品牌 ${byBrand.size} 个`);
+  console.log(`\n目录: ${abs}\n文件 ${files.length} 个 · 品牌×市场组合 ${byBrandMarket.size} 个`);
   warns.forEach(w => console.log('[WARN] ' + w));
   if (errs.length) { console.log(`\n[FAIL] ${errs.length} 项:`); errs.forEach(e => console.log('  - ' + e)); process.exit(1); }
-  console.log('[PASS] 目录无重复品牌 / 无 _vN / 无重复交付 / 年款与日期格式合规（逐文件细项仍需 verify_xlsx）');
+  console.log('[PASS] 目录无重复品牌×市场 / 无 _vN / 无同市场重复交付 / 年款与日期格式合规（逐文件细项仍需 verify_xlsx）');
 })().catch(e => { console.error('[FAIL] ' + e.message); process.exit(1); });

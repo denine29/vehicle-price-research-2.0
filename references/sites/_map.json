@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-25",
+ "generated": "2026-12-02",
  "source": "references/sites.md",
  "markets": {
   "ar": {
@@ -1168,7 +1168,7 @@
   },
   "uk": {
    "file": "sites/uk.md",
-   "count": 12,
+   "count": 30,
    "brands": [
     "Honda UK 本田英国",
     "Hyundai UK 现代英国",
@@ -1181,7 +1181,25 @@
     "KGM / KG Mobility",
     "Subaru",
     "Škoda",
-    "Volvo"
+    "Volvo",
+    "Lepas",
+    "Omoda",
+    "Jaecoo",
+    "Changan",
+    "Chery",
+    "Kia",
+    "Nissan",
+    "Lamborghini",
+    "Rolls-Royce",
+    "Lexus",
+    "Renault",
+    "Lotus",
+    "Suzuki",
+    "Leapmotor",
+    "Mazda",
+    "Morgan",
+    "Maserati",
+    "McLaren"
    ],
    "sections": [
     {
@@ -1220,29 +1238,119 @@
      "sha256": "7d19531fd328b0c4122c6cf65234fc1961dce5e0502a62f276b0e1a2dc10a37b"
     },
     {
-     "title": "Maxus UK（`www.maxus.co.uk`：**GoDaddy 停放页 `/lander`，不是官方站；无车型/价格**）❌",
+     "title": "Maxus UK（`www.maxus.co.uk` 仍是 GoDaddy 停放页；实际官方站 `saicmaxus.co.uk`，**10 车系 59 个版本全部不标价**）⚠️",
      "srcLine": 300,
-     "sha256": "0761d32dbdb479c315bb03431c7121080bf7e718194b7ffd4df5e3a7a10362eb"
+     "sha256": "6c3d3387ce7d9ea7e99616f849a3b289b3fee40e316c9db60f5fcc1465458161"
     },
     {
-     "title": "KGM / KG Mobility（UK 英国 `www.kgm-motors.co.uk`：**模型级 From 价 9 款；官网不公开 trim 级价格**）✅",
-     "srcLine": 310,
-     "sha256": "b1a6fcb0d61177c74e6c2ff6c6b4fbc4cc1f5c2fe920d35f7d2692613ac736dd"
+     "title": "KGM / KG Mobility（UK 英国 `www.kgm-motors.co.uk`：**配置器 API 直出 9 车系 19 个 variant，统一取官方 `otrPrice`**）✅",
+     "srcLine": 318,
+     "sha256": "a80a224286cfd34ed0a2f1c8a150bf03ead429f831db727a109ba0571ff03351"
     },
     {
      "title": "Subaru（UK 英国 `subaru.co.uk`：**车型页 Price Breakdown 逐 trim 的 Total On The Road Price，14 版本**）✅",
-     "srcLine": 323,
+     "srcLine": 346,
      "sha256": "441a9e9cc8777a0c81ca0c14ba9dea5f029fe4f4dff4ef65f3273c5dedf5fcd8"
     },
     {
      "title": "Škoda（UK 英国 `www.skoda.co.uk`：**range 页只给 trim 入门 `From*` 价；完整版本必须走配置器 `GetEnginePricesByTrim`，14 车系 171 个 trim×发动机组合，MY2027**）✅",
-     "srcLine": 342,
+     "srcLine": 365,
      "sha256": "b2ed26a0d4c89994839e0e572bdd1b5461b9b87e65e1513d7f35bc61ebf86140"
     },
     {
      "title": "Volvo（UK 英国 `www.volvocars.com/uk`：**真浏览器 build 页；13 个 MY27 车系 65 个 Level × Powertrain 版本；trim+引擎逐行**）✅",
-     "srcLine": 363,
+     "srcLine": 386,
      "sha256": "f9485b46766beacb023c72878bae7e14cd75293e9bfeaaf437850f40e2aa84b9"
+    },
+    {
+     "title": "Lepas UK（`www.lepasauto.co.uk`：**当前仅 L8 PHEV；配置器 Essence / Elevate 两档 OTR**）✅",
+     "srcLine": 414,
+     "sha256": "b7e8eef749910e994d95306b90f59b5e5e6cba6f1eaceaa0279d2a3e94fd8c5d"
+    },
+    {
+     "title": "Omoda UK（`omodaauto.co.uk`：**车型页 Pricing & Tech Data 列 3 车系 12 版本 OTR；SHS-P 为 PHEV，SHS-H 无纯电续航为 HEV**）✅",
+     "srcLine": 427,
+     "sha256": "b7a81f164bac91d7a482092ecd453be5abc8dc1a28c52c1064669abbe50b7614"
+    },
+    {
+     "title": "Jaecoo UK（`jaecoo.co.uk`：**Cloudflare 需真浏览器；车型页 Pricing & Tech Data 给 6 车系 12 版本 OTR；SHS-P=PHEV，SHS-H=HEV**）✅",
+     "srcLine": 443,
+     "sha256": "990ec1534dfd5824d968b7fbacf9dc91c27cf02c8b599032e6e314b5e5ea7eea"
+    },
+    {
+     "title": "Changan UK（`www.changaneurope.com/uk`：**车型页只给 From；逐 grade 价在配置器静态 HTML；S05 PHEV 广告价含 £1,000 launch saving，须加回**）✅",
+     "srcLine": 463,
+     "sha256": "9cc98cfe5e17171d5c214ce473270436cfc5aead0f1e2b4c6b8825c1db571fc0"
+    },
+    {
+     "title": "Chery UK（`www.cherycar.co.uk`：**6 车系 11 版本；车型页 From OTR + 配置器 Aspire/Summit 加价**）✅",
+     "srcLine": 480,
+     "sha256": "a01110d099d28db67a50b1490f403171e851d023994c3f89ba5d2b8abf9a38b5"
+    },
+    {
+     "title": "Kia UK（`www.kia.com/uk`：**car.list + pricing 表定全集；按官网车型页 Starting From 口径取 OTR £（含 VED/FRF/Delivery），不取 Retail/Basic/Grant**）✅",
+     "srcLine": 499,
+     "sha256": "93fc9e92415ef7d09bc79089993d2cd1840184c62e14de70ad4c5483d9cfcb9e"
+    },
+    {
+     "title": "Nissan UK（`nissan.co.uk`：**9 车型 183 版本；乘用车官方 OTR with VAT，LCV 无逐行直接 OTR 时不得把公式值当官方价**）⚠️ 部分待复核",
+     "srcLine": 515,
+     "sha256": "a5e298e3880d277db3286323a654d9541471bee58e6d1514f1442535591ebc98"
+    },
+    {
+     "title": "Lamborghini（UK 英国 `www.lamborghini.com/en-gb`：**en-gb 404，改用官方 GB 配置器；7 个 preset 全 `官网无价格`，modelYear 逐字 2026/2027**）⚠️ 无价格出表",
+     "srcLine": 535,
+     "sha256": "c2c952c8235d5064748c4379a12c31c55fb9e577b3dc4775b4cacbec42c727f0"
+    },
+    {
+     "title": "Rolls-Royce（UK 英国 `www.rolls-roycemotorcars.com/en-GB`：**官方不公布 MSRP；9 个当前车型全 `官网无价格`，无 MY**）⚠️ 无价格出表",
+     "srcLine": 550,
+     "sha256": "a323def59abf6d670e0803ac7b2e8735365a9c7dbfa3b301cf4193fca8ca0631"
+    },
+    {
+     "title": "Lexus（UK 英国 `lexus.co.uk`：**Toyota Europe modelmap + comparegradespecsv2 官方接口，7 车系 42 个等级/动力 OTR 价**）✅",
+     "srcLine": 564,
+     "sha256": "9a2ffc1454f2fb27b33b6ad68be3eb8f4668eb06ee7516109d98aa4fe0397962"
+    },
+    {
+     "title": "Renault（UK 英国 `www.renault.co.uk`：**乘用车用官网版本卡/官方 eGuide 补贴前 RRP；LCV 含 dealer delivery，不得与 PV 同表混价**）⚠️ 部分待复核",
+     "srcLine": 579,
+     "sha256": "6f71469925a916a995035628c285407e69cb910f8325fd6bc9488f6c14c27494"
+    },
+    {
+     "title": "Lotus UK（`www.lotuscars.com/en-GB`：**GB 产品树 19 版本；定价 API retailPrice；Evija 无价**）✅",
+     "srcLine": 596,
+     "sha256": "8a6c6bb0b384510f7bf98fc15dd561a5315adaae3c353ee5f5beaba808068b79"
+    },
+    {
+     "title": "Suzuki UK（`cars.suzuki.co.uk`：**版本层在配置器 JS 包里，4 车系 22 版本；车系页 grade 卡只到 grade 且含已不可配置的 Ultra 2WD**）✅",
+     "srcLine": 611,
+     "sha256": "5248bf4dc10d4fda15949bf0764b8ad59b1391a566e29b650fd69699b90fca9b"
+    },
+    {
+     "title": "Leapmotor UK（`www.leapmotor.net/en-gb`：**curl schannel TLS 失败，Node fetch/浏览器可开；零售商规格表给 MRRP，网站 OTR 含 LEAP-GRANT 不采**）✅",
+     "srcLine": 630,
+     "sha256": "ef132e415f7acdd8b3efc176958ba43e19868c29ad1b6856098c1a8ced67479f"
+    },
+    {
+     "title": "Mazda UK（`www.mazda.co.uk`：**配置器 payload 里每个 grade 的 `engines[]` 必须全量展开 → 10 车系 66 版本；只取默认动力会漏 21 行**）✅",
+     "srcLine": 644,
+     "sha256": "a3c206876ac2dbc907c2243eed1ec5164a17420f47d4e0851c7af9dc514430bb"
+    },
+    {
+     "title": "Morgan UK（`morgan-motor.com`：**curl 被 WAF 403 拦，Node fetch 可读；版本价走官方配置器 API，4 车系 7 版本**）✅",
+     "srcLine": 660,
+     "sha256": "0dda62d5e13f62d030748bfeacd5af5c8a44a929bdc69a85409855a2d74e4a1c"
+    },
+    {
+     "title": "Maserati UK（`www.maserati.com/gb/en`：**Akamai 拦 curl/WebFetch，Node fetch 关证书校验可读；OTR=carGrid `general.price`+`otherCosts`；车型页 trim 卡比导航多 Grecale Modena V6**）✅",
+     "srcLine": 677,
+     "sha256": "3d2bcff5f40c355b33113e7957d1f91555ea6face552b14f107c46e285a6a225"
+    },
+    {
+     "title": "McLaren UK（`cars.mclaren.com/gb-en`：**CMS mainnav 12 项，排除 4 个 customer racing，保留 8 个公路车型；全链路 0 价**）⚠️ 无价格出表",
+     "srcLine": 692,
+     "sha256": "a1b8e54b63cd7c9a7743debc715fba6ecead8991c363adb02904288030630d38"
     }
    ]
   },

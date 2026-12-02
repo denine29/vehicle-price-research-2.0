@@ -5,7 +5,7 @@ description: 车型官网价格调研与采集。当用户要求"查某品牌某
 
 # 车型官网价格调研
 
-> 知识库版本：2026-11-25 · 19 市场 / 187 段（计数以 `node scripts/check_sites.js` 输出为准）
+> 知识库版本：2026-12-02 · 19 市场 / 205 段（计数以 `node scripts/check_sites.js` 输出为准）
 
 为「某品牌 × 某市场」官网抓取全部在售车型**官方建议零售价（MSRP）**，交付统一格式 **XLSX（8 列，含燃油分类）**。
 
@@ -19,7 +19,7 @@ description: 车型官网价格调研与采集。当用户要求"查某品牌某
 
 ## 一、输出格式（最高优先级，必须逐字遵守）
 
-> 📂 **拿不准格式长什么样，先打开 `examples/`**：12 份真实交付过的成品 = **5 份现行规范**（`CUPRA_BE` 93 行、`Subaru_BE` 13 行、`Kia_AU` 98 行、`Mazda_FR` 123 行、`Mercedes-Benz_BR` 36 行，8 列 + 年款依据双 sheet）+ **7 份历史单 sheet**（在 `examples/legacy/`，只看主表写法）。`examples/README.md` 说明了每份「要你看什么」，末尾 6 条反面教材。
+> 📂 **拿不准格式长什么样，先打开 `examples/`**：13 份真实交付过的成品 = **6 份现行规范**（`CUPRA_BE` 93 行、`Subaru_BE` 13 行、`Kia_AU` 98 行、`Mazda_FR` 123 行、`Mercedes-Benz_BR` 36 行、`Kia_UK` 122 行，8 列 + 年款依据双 sheet）+ **7 份历史单 sheet**（在 `examples/legacy/`，只看主表写法）。`examples/README.md` 说明了每份「要你看什么」，末尾 6 条反面教材。
 > ⚠️ `legacy/` 里的只有一张表、sheet 名也不是「官网价」，**不要照抄结构**；新交付一律 2 张表（官网价 + 年款依据 7 列），口径写交付说明。
 
 **只交付 XLSX，固定 8 列（2026-09-30 起生效；CSV 已取消）：**
@@ -122,6 +122,7 @@ description: 车型官网价格调研与采集。当用户要求"查某品牌某
 
 - 采**不带折扣的官方建议零售价（MSRP）**，含税，**不含选装**。
 - **促销价 / 折扣价 / 政府补贴价一律不采**（西班牙 `totalAmount`、希腊 `με προωθητική ενέργεια` 等）；只在说明里备注原价。
+- **官网起价脚注写「补贴已含」时，该起价就是补贴价**（2026-12-01 Renault UK 勘误）：`starting from £X *Electric Car Grant included`、`*ECG included`、`bonus écologique déduit`、`nach Förderung` 等，均须回到官方价格表取**补贴前 RRP**（UK 价格表的 `Total retail "on the road" R.R.P.` 列；不要取 `RRP incl. ECG`）。实测 Renault UK R5 evolution 页面 21,495 实为 22,995 − £1,500 ECG，techno+ 24,045 实为 27,795 − £3,750；同批 R4 / Megane / Scenic / Twingo 同样中招。只有补贴前价在官方链路确实不存在时，才可采补贴后价并在交付说明标注「官网仅给补贴后价」。
 - 仅"颜色/轮毂等配置差异"导致的多价，取最低。
 - `cash price`（现金价）一般不采；**只有官网唯一报价是现金价时才采**并备注。
 - 每条数据必须可回溯到来源 URL。
@@ -164,6 +165,8 @@ discountAmount: 1747.05   ← 折扣额
 > 3. 只有配置器无变体价、官网唯一公开粒度就是 From 时，才用 From 出车系级表，并在交付说明标注"官网展示价（可能已扣商业折扣）"。
 >
 > 实测（2026-10-29）：Škoda BE 车型页 Karoq 24 740 vs 配置器 34 490（差 28%）；Peaq 49 490 = 配置器 49 490（无折扣）。
+>
+> **⚠️ 出表行数 = 车系页 grade 卡数 = 危险信号（2026-12-01 补，Suzuki UK 踩过）**：很多厂牌车系页只列 Motion / Ultra / Kuro 三张 grade 卡，而配置器的真实粒度是 **grade × 变速箱 × 驱动（电动车再 × 电池容量）** —— Suzuki 4 车系卡片只有 10 行、配置器有 22 个可配置版本。更糟的是**卡片 `From` 价可能指向一个配置器与 `GradeVariant` 都不再提供的变体**（Vitara Ultra 卡 `From £23,699` / capCode `SIVI14UL15EPTM  3` 是 2WD Ultra，配置器 Ultra 只有 ALLGRIP 4WD £25,499）→ 照卡片出表会**同时漏行又错价**。动作：先用配置器的变体全集定行数，再用卡片 `From` 只做「最低配是否吻合」的对齐校验。
 
 **价格数字格式统一**：按市场货币原生写法（**不带货币符号**）—— 欧元区用点千分位 `28.220,00`；美元/泰铢/英镑用逗号千分位 `102,700`；澳元上路价保留分用 `106,230.27`（`--money comma2`）；挪威/俄罗斯等市场用空格千分位 `630 500`（`--money space`）。
 工具函数：
@@ -243,7 +246,7 @@ def eurofmt(p):
 | 症状 | 判断与做法 |
 |---|---|
 | **`/robots.txt` 都 403** | 整站 IP 级封锁。换 UA / 浏览器 / IPv6 / 其他市场域都是徒劳 → **立即止损**（SEAT BE） |
-| **Akamai 403**（`errors.edgesuite.net`、固定字节错误页） | 先分两种：① **真浏览器能通** → 只拦无指纹（`xvfb-run` + `headless=False` + 去 `navigator.webdriver`）（Volvo TH）；② **有头仍 403** → 出口 IP 黑名单，无解（Tesla TH）。佐证：同域其他子域是否 200 |
+| **Akamai 403**（`errors.edgesuite.net`、固定字节错误页） | 先分两种：① **真浏览器能通** → 只拦无指纹（`xvfb-run` + `headless=False` + 去 `navigator.webdriver`）（Volvo TH）；② **有头仍 403** → 出口 IP 黑名单，无解（Tesla TH）。佐证：同域其他子域是否 200。**反向例外**：`maserati.com` curl/WebFetch 全 403、headless `--dump-dom` 空，但 Node `fetch` 报 `UNABLE_TO_VERIFY_LEAF_SIGNATURE` 后设 `NODE_TLS_REJECT_UNAUTHORIZED=0` 即 200（证书链问题，不是 IP 封锁）；遇到同款证书报错先关校验试一次 |
 | **Cloudflare Error 1009** | **国家级封锁**，页面会写明 `banned the country ... (CN)` → 无解（Tata TH） |
 | **TLS 握手立即 RST**（`openssl s_client` → `read 0 bytes`；浏览器 `net::ERR_CONNECTION_CLOSED`） | **SNI 级封锁**（TCP 通、TLS 被断）→ 该 API 无解，退回主站粗粒度数据。配置器在 `#/trims`/`#/error` 间乱跳也是这个原因，别反复调 UI |
 | **curl 000 但 TLS 握手成功**（`HTTP/2` 已建流，随后 `INTERNAL_ERROR (err 2)`） | Akamai **HTTP/2 层拒 bot**；`--http1.1` 也是 000，别试 → 直接有头浏览器（MINI IN） |
@@ -265,6 +268,7 @@ def eurofmt(p):
 | **页面被掐死但页面能开** | 「站点难进」≠「数据难拿」：**抓一次 XHR 清单，把 API 拎出来直连**（Mercedes IN：页面 403，`vmos-api` 直接 200） |
 | **配置器点击失败**（`Element is outside of the viewport`） | 放弃 DOM，直接调 API |
 | **配置器 API 要 token，手带反而 404** | token 有租户/路径校验 → **拦截页面自身的响应体**，别抄 token（Jeep IN） |
+| **CAL/SCE 配置器 start 后 `ajaxGetInitialData.do` 报 `ConfigurationTimeoutException`** | 不是 session 丢了：start 返回的 `windowId` 要放在 header **`WINDOWSTORE: CWINDOWID=<windowId>`** 里，后续每个请求都带；接口前缀是 `.../configuration/`（McLaren；`/CAServer`、`/WebConf` 都会 404）。价格开关在 initialData 的 `profileInfo`：`webui.showPriceSummary` / `webui.showPricesByCountry` |
 | **超大厂只给车系起价，但用户要变体级** | 别停在 models/summary：去**配置器后端**（Mercedes `owcc-backend/.../entry?proposedStep=MOTORIZATION&typeClass=<系列>`）。⚠ 不加 `proposedStep` 只回营销预置卡且会重复；参数大小写敏感 |
 | **配置器页只有 20–30 KB 纯壳、等 10 秒无价格 XHR** | 官网公开粒度就只到车系起价，**车系级就是正确交付**（Hyundai UK） |
 | **未知路径返回首页 HTML**（SPA fallback） | 别把 `/models` `/shop` 的 200 当有效页 —— **比字节数**，与首页同长即 fallback（Lotus US） |
@@ -275,6 +279,7 @@ def eurofmt(p):
 |---|---|
 | **同页同时有 `catalogAmount` 与 `totalAmount`** | 取 **`catalogAmount`**（未折扣目录价）；`totalAmount` 是促销价（Stellantis 全系） |
 | **总览页写 `from £X`，但官方 PDF 更高** | 页面是 **Promotional Price**（文案含 `Promotional`/`Grant`/`Offer` 即促销）→ 采 PDF。校验法：找**无促销车型**（页面价 == PDF 价）先验口径（Ford UK） |
+| **官网起价脚注含 UK `Electric Car Grant`（`*ECG included`）** | 起价 = 补贴后，不是 MSRP → 取官方 Price eGuide 的 `Total retail "on the road" R.R.P.`（补贴前）列，**不取** `RRP incl. ECG`。Renault UK 实测（2026-12-01）：R5 21,495 vs RRP 22,995 · R4 23,645 vs 27,395 · Megane 28,445 vs 32,195 · Scenic 33,245 vs 36,995 · Twingo 14,745 vs 18,495 |
 | **同一品牌「配置器价」≠「车型页价」** | 多半是**配置器数据滞后**（未随调价同步）→ 3 个吻合、1 个差 1.5 Lakh 即锁定，滞后车型改以车型页为准（Jeep Wrangler） |
 | **同一套配置器 API，不同国家字段含义不同** | Škoda：比利时 `modelPrice == priceOriginal`（纯车价）；**英国 `modelPrice` 是 OTR 价**（含 delivery + 首注册 + VED）。判别：拿官网 `From* £X` 去对，哪个字段等于 X 用哪个 |
 | **官网把「原价」和「税制优惠后价」分开展示** | KGM `시작가격 ...부터(세제혜택 후)` 是**扣购置税优惠**的价；API/PDF 的 `차량공급금액` 才是原价 → 取原价 |
@@ -289,6 +294,7 @@ def eurofmt(p):
 | **车型页只有一个起价，JSON 里有 N 个价** | 价是**变体级**：JSON 按序收价格 + **页面轮播标签**收变体名 → 顺序 zip。⚠ **先抽 3–4 个点击交叉验证顺序**再批量（Jeep IN） |
 | **轮播/标签只渲染当前项** | DOM 永远只拿到 1 个 → 点一个读一个，或走 JSON。⚠ `locator.click(force=True)`；**去掉 `scroll_into_view_if_needed()`（常超时）**；JS `el.click()` 对 React 无效 |
 | **配置器是云渲染 3D**（`Immersive Configurator`、`gorillastreaming`、WebRTC） | 永远渲染不出 → 反查后端 API（找 `pathSegments`/`BASE_URL`/`VITE_*_API_URL`）。⚠ 若 API 只有 `config` 无金额，说明价格在规则引擎里动态算，大概率拿不到（Lotus US） |
+| **第三方云渲染配置器（WebRTC 画面抓不到，页面也看不到价）** | 别只盯 XHR：**全量 grade/variant/price 常内嵌在它的 JS bundle**（Suzuki UK：`configurator-live.suzuki.zlthunder.net` 的 `/assets/animations-<hash>.js` 里 `bf=JSON.parse('[{"id":"s_cross","grades":[…{"price":22999,"smallPrint":"*Includes £5,050 customer saving","capCode":…}]}]')`）→ curl 下 bundle + `JSON.parse` 即得 22 版本，无需浏览器。⚠ 同页 `__NEXT_DATA__` 的 `GradeVariant.price` 是 **grade base 的加价**（0/1,600/1,800/3,400），不是整车价 |
 | **HTML 全是 `&quot;` 转义 + `"key":[0,value]` 二元组** | Qwik/Nuxt 序列化状态，**不能 `json.loads`** → `html.unescape` 后用「对象块」正则切卡片，再逐字段 `'"key":\[0,"([^"]*)"\]'`（Porsche IN） |
 | **`£`/`₹` 遍地都是，分不清哪个是车型价** | 传统车企把全量 grade 内联进配置器页 → **必须以 `gradeName` 做锚点**：`"price":"(\d{4,7})"[^{}]{0,400}?"gradeName":"([^"]{1,40})"`，否则会把 `Fitted price: £1,800`（选装）一起抓进来（Honda UK：50+ 个 £，真 grade 只有 4 个） |
 | **PDF 直链 curl 000，但浏览器能拿** | 浏览器内 `fetch` + base64 回传（代码见下）。⚠ **别用文件名判版本**：`..._october-2025.pdf` 的实际内容可能是 2026-08 版 → 读 `pdfinfo Title` |
@@ -348,6 +354,9 @@ with sync_playwright() as p:
 - [ ] 发动机/动力已并入「官网型号名称」，用官网原始写法（`4*4` 不写 `4x4`）
 - [ ] **型号名逐字比对**：把每个去重后的「官网型号名称」拿去和抓取原文（配置器 `Version` + `Motor` 的快照）做**子串命中**，全部命中才算过；拼接式按 `{版本} {动力}` 两段分别命中。**不许拿自己写的 `sites.md` 笔记当证据**（自证循环）。
 - [ ] **全集闸**：车型清单必须来自官网自有的全集来源（清单接口／导航下拉／sitemap 去重后逐个回页面确认），**不许按 URL 猜 key**；出表前核对「车型数」与「每车型版本数」两处都对得上，返回空的车型要么换 key、要么标「未核实 + 列出试过的 key」
+- [ ] **粒度闸**：出表前确认配置器最细一层是什么（grade／grade×变速箱×驱动×电池）；**行数恰好等于车系页 grade 卡数时必须回配置器逐车型展开复核**，不能停在卡片级（Suzuki UK 2026-12-01 勘误：10 行 → 22 行，且两档 Ultra 价来自已不可配置的 2WD 变体）
+- [ ] **动力全集闸**：接口/配置器里每个 grade 的 `engines[]` / `powertrains[]` / `variants[]` **必须逐条出行**，默认项只代表默认、不代表全部；核对「配置器该车型引擎条数 = 主表该车型行数」（Mazda UK 2026-12-02 勘误：只取默认引擎 45 行 → 66 行，CX-30 5→17）
+- [ ] **trim 全集闸**：导航/配置器返回的 modelCode 清单**不是版本全集**；必须再逐车型页扫 trim 卡 / `trim-comparator`，**页面上有价但没给 modelCode 的 trim 也要出行**（Maserati UK 2026-12-02：导航 13 个 modelCode，Grecale 车型页多出 Modena V6 £85,395 → 16 行；漏掉则主表少一条且无法用 carGrid 反查）
 - [ ] **字段闸**：车型名/型号名逐字取**界面渲染文本**；接口里带车身代号或内部码的 `name`（NX4／CN7／MX5／SKU 这类）只能进副表当反查键；界面名由多字段拼成时按界面层级顺序拼（版本组 + 动力 + 变速箱），并保留界面用来区分同名版本的词（如 `N Line Package`）
 - [ ] **重复行闸**：唯一键 = `品牌 + 车型 + 型号名 + 年款`；同一型号跨不同年款可以并存，但**同年款同名不同价仍属重复**，必须补回官网区分词或标 `未核实`，不能静默去重
 - [ ] 动力名取自**配置器里“选择动力”的那个字段**原文；价目 PDF 的表头/行文只供价格，不作为动力名依据
@@ -359,7 +368,7 @@ with sync_playwright() as p:
 
 **数据**
 - [ ] **主表 品牌／官网车型名称／官网型号名称 三列不得为空** —— 映射表漏 key 会静默产出空白单元格，且「源数据空、回读比对也空」所以旧版校验照样 [PASS]（2026-11-03 Hyundai AU v1 有 17 行中招；`verify_xlsx.js` 已加空值拦截）
-- [ ] 取的是**未折扣 MSRP**（Stellantis 取 `catalogAmount`；Ford 取 PDF 的 OTR，不取 `/cars` 促销价）
+- [ ] 取的是**未折扣 MSRP**（Stellantis 取 `catalogAmount`；Ford 取 PDF 的 OTR，不取 `/cars` 促销价；UK 含 `Electric Car Grant included` 的起价是补贴后，取价格表 `R.R.P.` 补贴前列 —— Renault UK 2026-12-01 踩坑）
 - [ ] 年款：**单一值**；先判年份修饰「车」还是「网页/文件」——车辆绑定年份（含俄语 `год выпуска` / `г.в.` / `2026 года производства`）必须采，版权年/生效日/活动期不采；多年款并售逐年标注；`ano/modelo` 取第二个；主表/副表均不得含 `/` 或为空；同批风格统一
 - [ ] **年款格式白名单**：只接受单一模型年，不含 `/`、不为空。合法形态包括 `2026`、`2027.25`、`2027.5`、`26.50`、`MY2027`、`MY27`、`MY2027.5`、`MY25.5`、`25.5MY`、`官网无年款`；实现以 `scripts/write_xlsx.js` 的 `YEAR_OK` 为准（`verify_xlsx` / `verify_dir` 共用）
 - [ ] **年款来源闸**：写「官网无年款」前，查车型页/库存字段、配置器、官方规格表/价目表 PDF 内文；除了 `MY` / `Model Year`，还要识别绑定到车型/trim/价格的 `год выпуска` / `г.в.` / `2026 года производства` 与价目表年款列；文件名/DAM 路径里的 MY 只作旁证；依据写清查过哪些位置及完整语义原文
@@ -375,7 +384,7 @@ with sync_playwright() as p:
 - [ ] 交付说明写清：**价格口径**（OTR / Ex-showroom / 含税）、**粒度**（车系级 or 变体级）、未纳入车型及原因
 - [ ] **知识回写 + 质量闸**：只写带 URL / 逐字原文 / 日期的已验证事实；不确定的进 `sites/_pending.md`；回写后 `update_sites_meta` + `check_sites` 全过；交付说明列出本次回写了哪些段（**没写回不算完成**）
 - [ ] **改过生成器 → `node scripts/selftest.js` 全过；改过 sites → `node scripts/check_sites.js` 全过**（这是交付门槛，不是建议）
-- [ ] **交付目录唯一性**：同一「品牌×市场」只留**一份**最终文件；`_v2/_v3`、同日两次抓取、独立「年款」单表一律视为中间态，移入 `_work/` 归档。跑 `node scripts/verify_dir.js <交付目录>`，同品牌多文件 / 行集包含（如集团汇总表 ⊃ 子品牌表）/ 非标准 sheet 均应 0 告警
+- [ ] **交付目录唯一性**：同一「品牌×市场」只留**一份**最终文件；`_v2/_v3`、同日两次抓取、独立「年款」单表一律视为中间态，移入 `_work/` 归档。跑 `node scripts/verify_dir.js <交付目录>`，同品牌×市场多文件 / 同市场行集包含（如集团汇总表 ⊃ 子品牌表）/ 非标准 sheet 均应 0 告警；不同市场的同品牌文件不算重复
 - [ ] 中间文件已清理（只留最终 XLSX）
 
 ---
@@ -392,6 +401,6 @@ with sync_playwright() as p:
 - `scripts/update_sites_meta.js` — **知识库元信息同步**：重数段数、重建品牌清单与 `_map.json` 哈希（不动正文）
 - `scripts/check_sites.js` — **知识库一致性检查**：索引↔市场文件的段数/覆盖/围栏/哈希；改完 sites 先跑它
 - `scripts/verify_xlsx.js` — **成品回读校验**：结构（8 列/@/冻结/筛选/日期/**年款白名单**/**品牌·车型·型号三列非空**）+ 与 rows.json 逐行比对；支持 `--money euro|comma|comma2|lakh|space`；不给 rows.json 时只做结构校验（`--skip-sheet2` 用于旧版副表）
-- `scripts/verify_dir.js` — **交付目录级校验**：同品牌多文件 / `_vN` 残留 / 独立「年款」单表 / 行集包含导致的重复交付（如集团汇总表 ⊃ 子品牌表）/ 年款与日期格式；一个目录跑一次，逐文件细项仍用 `verify_xlsx`
+- `scripts/verify_dir.js` — **交付目录级校验**：同品牌×市场多文件 / `_vN` 残留 / 独立「年款」单表 / 同市场行集包含导致的重复交付（如集团汇总表 ⊃ 子品牌表）/ 年款与日期格式；不同市场同品牌不误报；一个目录跑一次，逐文件细项仍用 `verify_xlsx`
 - `scripts/collect_year_evidence.js` / `scripts/build_year_basis.js` / `scripts/selftest_year_evidence.js` — **实验性**年款候选工具；修复并完成真实样本回归前不得作为唯一交付依据
 - `scripts/format_output.py` — **旧版**：只出单 sheet、只支持欧元格式，已被 `write_xlsx.js` 取代，不要用于交付

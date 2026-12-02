@@ -2,7 +2,7 @@
 
 > 市场码 IN · 13 段 · 品牌：Force Motors / Jeep / MINI / VinFast / Honda Cars / BYD / Toyota / Ford / Volkswagen India 大众印度 / BMW India 宝马印度 / Porsche India 保时捷印度 / Mercedes-Benz India 奔驰印度 / Bentley India 宾利印度
 > 返回索引 [../sites.md](../sites.md)（含通用方法 / 止损判定 / 集团级套路）
-> 最后实测：2026-10-30 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
+> 最后实测：2026-12-02 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
 
 ---
 

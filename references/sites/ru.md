@@ -2,7 +2,7 @@
 
 > 市场码 RU · 22 段 · 品牌：Ferrari / Porsche / TENET / Rolls-Royce / Evolute / Foton / Maserati / SWM / Yangwang / Soueast / AVATR / Belgee / McLaren / Exeed / GAC / VGV / Moskvich / Hongqi / KGM / Denza / JAC / Kaiyi
 > 返回索引 [../sites.md](../sites.md)（含通用方法 / 止损判定 / 集团级套路）
-> 最后实测：2026-11-24 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
+> 最后实测：2026-12-02 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
 >
 > **RU 价格边界**：官方授权经销商/进口商站只能证明车型存在或不标价；库存价、成交价、普通展示价不得直接冒充厂商 MSRP。只有厂商明确标注的 RRЦ / МРЦП / RRP 且无折扣、无置换、无选装时才可采，否则写 `未核实` 或 `官网无价格`。RUB 生成与回读统一用 `--money space`。
 >

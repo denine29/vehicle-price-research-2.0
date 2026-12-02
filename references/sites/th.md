@@ -2,7 +2,7 @@
 
 > 市场码 TH · 12 段 · 品牌：GWM 长城 / Nissan / Mitsubishi / Subaru / Denza 腾势 / Volvo / Isuzu / Chevrolet / Tata Motors / Tesla / Maserati / McLaren
 > 返回索引 [../sites.md](../sites.md)（含通用方法 / 止损判定 / 集团级套路）
-> 最后实测：2026-10-30 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
+> 最后实测：2026-12-02 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
 
 ---
 

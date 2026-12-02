@@ -2,7 +2,7 @@
 
 > 市场码 JP · 9 段 · 品牌：Mazda / Nissan / Subaru / Volvo / Hyundai / Chevrolet / Citroën / Maserati / McLaren
 > 返回索引 [../sites.md](../sites.md)（含通用方法 / 止损判定 / 集团级套路）
-> 最后实测：2026-11-10 · 文中 slug / 价格均为当时实测值，必须现取
+> 最后实测：2026-12-02 · 文中 slug / 价格均为当时实测值，必须现取
 > ⚠ 本市场口径：**メーカー希望小売価格（消費税込）= 税込建议零售价**，不含诸费用；输出 `--money comma`（无小数、无¥符号）
 > ⚠ 本市场三条通用坑（JP 九站实测）：① **型号名必须用界面渲染文本**——Mazda=`グレード+駆動+変速機`、Subaru=`txt-3l`（**不用 `img alt`**）、Nissan=`versions[].name`、Maserati=`SHORT_MODEL_DESCRIPTION`；接口里的 `name` 常是内部码；② **年款**：JP 站基本不标，页面 `年式` 多是影像免责声明，PDF 文件名/版权年/`2026.09` 改订日期都不算；Subaru 的 PDF 是 Adobe-Japan1 CID，抽不出字要如实写；③ **价格**：只取 `メーカー希望小売価格（消費税10%込）`，月供/残価/车漆加价都不是车价。
 

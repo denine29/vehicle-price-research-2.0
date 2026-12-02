@@ -1,6 +1,6 @@
 # vehicle-price-research
 
-> 知识库版本：2026-11-25 · 19 市场 / 187 段 · 交付前跑 `node scripts/check_all.js`（生成器自测 + 知识库一致性）
+> 知识库版本：2026-12-02 · 19 市场 / 205 段 · 交付前跑 `node scripts/check_all.js`（生成器自测 + 知识库一致性）
 
 「品牌 × 市场」官网 MSRP 采集 → 统一 8 列 XLSX（+ 年款依据副表）。
 
@@ -16,7 +16,7 @@
 node scripts/selftest.js        # 生成器 9 组夹具，逐格比对
 node scripts/check_sites.js     # 知识库：索引↔市场文件的段数/覆盖/围栏/哈希
 node scripts/verify_xlsx.js <xlsx> <rows.json> --basis year_basis.json --money euro --date YYYYMMDD  # 成品回读
-node scripts/verify_dir.js <交付目录>   # 目录级：同品牌多文件 / _vN / 重复交付 / 年款·日期格式
+node scripts/verify_dir.js <交付目录>   # 目录级：同品牌×市场多文件 / _vN / 重复交付 / 年款·日期格式
 ```
 
 交付前还要按 SKILL.md 第六节做**回读校验**（行数 / 8 列 / E 列 `@` / 冻结 / 筛选 / 逐行 0 差异）。
@@ -32,7 +32,7 @@ references/sites/*.md   分市场详段 + _map.json + _template.md
 references/year-evidence.md  实验性年款候选管线说明（非稳定门槛）
 scripts/                triage.js / write_xlsx.js / selftest.js / check_sites.js / update_sites_meta.js / verify_xlsx.js / verify_dir.js
 scripts/*year_evidence.js / build_year_basis.js  实验性年款工具（非稳定门槛）
-examples/               12 份真实交付样例（5 份现行规范 + 7 份 legacy）+ README
+examples/               13 份真实交付样例（6 份现行规范 + 7 份 legacy）+ README
 ```
 
 ## 维护知识库（加新站 / 新国家）

@@ -2,7 +2,7 @@
 
 > 市场码 NO · 13 段 · 品牌：ZEEKR / Jaguar / Toyota / Fiat / Ford / Land Rover / Voyah / Lexus / Dongfeng / Lotus / Renault / Ferrari / JAC
 > 返回索引 [../sites.md](../sites.md)（含通用方法 / 止损判定 / 集团级套路）
-> 最后实测：2026-11-20 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
+> 最后实测：2026-12-02 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
 
 ---
 

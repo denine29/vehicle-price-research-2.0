@@ -2,7 +2,7 @@
 
 > 市场码 GLOBAL · 6 段 · 品牌：Mercedes-Benz / Aston Martin / IM Motors 智己 / Rolls-Royce 劳斯莱斯 / Lamborghini
 > 返回索引 [../sites.md](../sites.md)（含通用方法 / 止损判定 / 集团级套路）
-> 最后实测：2026-11-20 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
+> 最后实测：2026-12-02 · 文中 snapshotVersion / token / 车型 id 均为当时实测值，必须现取
 
 ---
 
