@@ -165,6 +165,96 @@ CASES.push({
   expectFail: '--date 必须为 YYYYMMDD',
 });
 
+CASES.push({
+  name: 'dot 千分位（智利 CLP）',
+  rows: [
+    { brand: 'MG', model: 'ZS', version: '1.5 VTi Comfort', year: '2026', price: 13990000, discontinued: '否', fuel: 'Gasoline' },
+    { brand: 'MG', model: 'ZS', version: '1.5 VTi Elegance', year: '2026', price: '13.990.000', discontinued: '否', fuel: 'Gasoline' },
+  ],
+  args: ['--money', 'dot'],
+  expect: [
+    ['MG', 'ZS', '1.5 VTi Comfort', '2026', '13.990.000', '否', date, 'Gasoline'],
+    ['MG', 'ZS', '1.5 VTi Elegance', '2026', '13.990.000', '否', date, 'Gasoline'],
+  ],
+  warns: [],
+});
+
+CASES.push({
+  name: '燃油：显式具体类别不被型号名覆盖；基础燃料让位给型号名',
+  rows: [
+    { brand: 'X', model: 'A', version: 'e-POWER Hybrid', year: '2026', price: 1000, discontinued: '否', fuel: 'BEV' },
+    { brand: 'X', model: 'B', version: '1.5 TSI iV DSG6', year: '2026', price: 2000, discontinued: '否', fuel: 'Benzine' },
+    { brand: 'X', model: 'C', version: 'Titanium 1.0L EcoBoost Hybrid (mHEV) 125PS', year: '2026', price: 3000, discontinued: '否', fuel: 'Benzine' },
+    { brand: 'X', model: 'D', version: '1.4 Plug-in Hybrid', year: '2026', price: 4000, discontinued: '否', fuel: 'Hybrid' },
+    { brand: 'X', model: 'E', version: '2.0 TDI', year: '2026', price: 5000, discontinued: '否', fuel: 'Diesel' },
+  ],
+  args: ['--money', 'comma'],
+  expect: [
+    ['X', 'A', 'e-POWER Hybrid', '2026', '1,000', '否', date, 'BEV'],
+    ['X', 'B', '1.5 TSI iV DSG6', '2026', '2,000', '否', date, 'PHEV'],
+    ['X', 'C', 'Titanium 1.0L EcoBoost Hybrid (mHEV) 125PS', '2026', '3,000', '否', date, 'MHEV'],
+    ['X', 'D', '1.4 Plug-in Hybrid', '2026', '4,000', '否', date, 'PHEV'],
+    ['X', 'E', '2.0 TDI', '2026', '5,000', '否', date, 'Diesel'],
+  ],
+  warns: [],
+});
+
+CASES.push({
+  name: '拒绝带数字的说明文字进 price（会被当成官方价）',
+  rows: [{ brand: 'X', model: 'A', version: 'v1', year: '2026', price: '未核实（仅 Retail 27,155）', discontinued: '否', fuel: 'Gasoline' }],
+  args: ['--money', 'comma'],
+  expectFail: 'price 既不是数字',
+});
+
+CASES.push({
+  name: '拒绝空 price（原来会静默写空单元格）',
+  rows: [{ brand: 'X', model: 'A', version: 'v1', year: '2026', price: '', discontinued: '否', fuel: 'Gasoline' }],
+  args: ['--money', 'comma'],
+  expectFail: 'price 为空',
+});
+
+CASES.push({
+  name: '拒绝缺失 price',
+  rows: [{ brand: 'X', model: 'A', version: 'v1', year: '2026', discontinued: '否', fuel: 'Gasoline' }],
+  args: ['--money', 'comma'],
+  expectFail: 'price 缺失',
+});
+
+CASES.push({
+  name: '拒绝双年份年款（主表，原来只是告警）',
+  rows: [{ brand: 'X', model: 'A', version: 'v1', year: '26/27', price: 1000, discontinued: '否', fuel: 'Gasoline' }],
+  args: ['--money', 'comma'],
+  expectFail: '年款不合规',
+});
+
+CASES.push({
+  name: '拒绝双年份年款（副表，原来完全不校验）',
+  rows: [{ brand: 'X', model: 'A', version: 'v1', year: '2027', price: 1000, discontinued: '否', fuel: 'Gasoline' }],
+  args: ['--money', 'comma'],
+  basis: [{ brand: 'X', model: 'A', year: '2026/2027', basis: 'b', quote: 'q', source: 's' }],
+  expectFail: '年款依据 年款不合规',
+});
+
+CASES.push({
+  name: '燃油：CNG 与 LPG 是两个值，不互相折叠',
+  rows: [
+    { brand: 'Force Motors', model: 'TRAVELLER T1', version: 'T1 (N) MB 4020 FM2.6 CNG BSVI.2', year: '官网无年款', price: 2266804, discontinued: '否', fuel: 'CNG' },
+    { brand: 'X', model: 'B', version: '1.5 MT', year: '2026', price: 2000, discontinued: '否', fuel: '压缩天然气' },
+    { brand: 'X', model: 'C', version: '2.0 LPG', year: '2026', price: 3000, discontinued: '否', fuel: 'LPG' },
+    { brand: 'X', model: 'D', version: '1.6 MPI', year: '2026', price: 4000, discontinued: '否', fuel: 'Gasoline' },
+    { brand: 'X', model: 'E', version: 'Москвич 3 CNG', year: '2026', price: 5000, discontinued: '否', fuel: 'Dual Fuel' },
+  ],
+  args: ['--money', 'comma'],
+  expect: [
+    ['Force Motors', 'TRAVELLER T1', 'T1 (N) MB 4020 FM2.6 CNG BSVI.2', '官网无年款', '2,266,804', '否', date, 'CNG'],
+    ['X', 'B', '1.5 MT', '2026', '2,000', '否', date, 'CNG'],
+    ['X', 'C', '2.0 LPG', '2026', '3,000', '否', date, 'LPG'],
+    ['X', 'D', '1.6 MPI', '2026', '4,000', '否', date, 'Gasoline'],
+    ['X', 'E', 'Москвич 3 CNG', '2026', '5,000', '否', date, 'Dual Fuel'],
+  ],
+  warns: [],
+});
+
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vpr-selftest-'));
 fs.copyFileSync(path.join(__dirname, 'write_xlsx.js'), path.join(dir, 'write_xlsx.js'));
 fs.mkdirSync(path.join(dir, 'node_modules', 'exceljs'), { recursive: true });
