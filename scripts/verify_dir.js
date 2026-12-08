@@ -9,6 +9,7 @@
   3) 行集包含：A 的「品牌|车型|型号」全部出现在 B 里（集团汇总表 ⊃ 子品牌表等重复交付）
   4) 工作簿缺「官网价」或「年款依据」sheet
   5) 年款列含 /、空值；数据日期为空或与文件名日期不一致
+  6) 主表存在隐藏行（隐藏行仍会被 pandas/openpyxl 读出，等于把数据藏起来交付）
 退出码: 0 全过 / 1 有错误
 */
 const fs = require('fs');
@@ -53,6 +54,7 @@ const cellText = c => {
     if (!wb.getWorksheet('年款依据')) errs.push(`${f}: 缺「年款依据」副表`);
 
     const brands = new Set(), keys = new Set(), dates = new Set();
+    const hidden = [];
     let rows = 0;
     for (let r = 2; r <= (ws.lastRow ? ws.lastRow.number : 1); r++) {
       const brand = cellText(ws.getCell(r, 1)).trim();
@@ -62,12 +64,14 @@ const cellText = c => {
       const date = cellText(ws.getCell(r, 7)).trim();
       if (!brand && !model && !version) continue;
       rows++;
+      if (ws.getRow(r).hidden) hidden.push(r);
       brands.add(brand);
       keys.add([brand, model, version].join('|'));
       if (date) dates.add(date);
       if (!YEAR_OK.test(year)) errs.push(`${f} 第${r}行 年款非法: "${year}"`);
     }
     if (!rows) errs.push(`${f}: 没有数据行`);
+    if (hidden.length) errs.push(`${f}: 有 ${hidden.length} 行被隐藏（第 ${hidden.slice(0, 12).join('/')}${hidden.length > 12 ? ' …' : ''} 行）——隐藏行仍会被 pandas/openpyxl 读出，交付前必须删除`);
     for (const d of dates) if (!/^\d{8}$/.test(d)) errs.push(`${f}: 数据日期不是 YYYYMMDD 文本: "${d}"`);
     if (dates.size > 1) errs.push(`${f}: 数据日期不统一 ${[...dates].join('/')}`);
     const fn = /_(\d{8})(?:_v\d+)?\.xlsx$/i.exec(f);
