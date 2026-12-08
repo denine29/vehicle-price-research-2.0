@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-08",
  "source": "references/sites.md",
  "markets": {
   "ar": {
@@ -341,15 +341,123 @@
   },
   "cl": {
    "file": "sites/cl.md",
-   "count": 1,
+   "count": 19,
    "brands": [
-    "Opel"
+    "Opel",
+    "Mitsubishi",
+    "MG",
+    "Maxus",
+    "DEEPAL",
+    "DFSK",
+    "Hyundai",
+    "CUPRA",
+    "SEAT",
+    "Volvo",
+    "Subaru",
+    "KGM",
+    "Škoda",
+    "Shineray / SWM",
+    "GWM",
+    "Changan",
+    "Dongfeng",
+    "Chevrolet",
+    "Citroën"
    ],
    "sections": [
     {
      "title": "Opel（CL 智利：Stellantis，curl 被拦但 Playwright 可通）",
      "srcLine": 9,
      "sha256": "54c8c09930eaf147b51d7af4152dc40b1f81bbf3853973e5e066a806032aca3d"
+    },
+    {
+     "title": "Mitsubishi CL（`www.mitsubishi-motors.cl`：**WordPress；WP REST 给 6 车系全集；价格取版本块 `Precio sin bono`（不取含 bono 促销价）→ 20 版本**）✅",
+     "srcLine": 26,
+     "sha256": "beefd641c0f77980a518f22935cc3504ce27354ed9d9022146468bb49ab417c7"
+    },
+    {
+     "title": "MG CL（`www.mgmotor.cl`：**PHP SSR；14 个官方车型页 + 官方价目表复核 = 31 版本；取 `Precio lista`，不取 bono 后 `Desde`**）✅",
+     "srcLine": 39,
+     "sha256": "02ed3a19bf5940db083f09daa41381af5a2643fa0305da188e4baa3f1fbbe216"
+    },
+    {
+     "title": "Maxus CL（`maxus.cl`：**Akamai 403 拦 curl、Node fetch 200；Liferay；12 个在售车型 27 版本；取 `Precio lista`**）✅",
+     "srcLine": 52,
+     "sha256": "26b1d78c345cba04e2e0e4705b4a47a256d429ed6a32755a8662c8a5b47d783b"
+    },
+    {
+     "title": "DEEPAL CL（`www.deepalautos.cl`：**3 车系 4 版本；每版本同时给 `Precio desde`（扣 Bono）与 `Precio Lista`，取 `Precio Lista`**）✅",
+     "srcLine": 64,
+     "sha256": "92e7d1a0787e1b35294f65a7979af4856dccb468b3122c8e9bba0a016fc669b8"
+    },
+    {
+     "title": "DFSK CL（`www.dfsk.cl`：**Inchcape / Umbraco；sitemap 5 车系；版本块同时给 `Precio de Campaña` 与 `Precio Lista`，取 `Precio Lista` → 12 版本**）✅",
+     "srcLine": 75,
+     "sha256": "4885809a74876c089856ab5878ce7ab117d4331c7bdabd0f4d8a8f2cbb934b9c"
+    },
+    {
+     "title": "Hyundai CL（`www.hyundai.cl`：**车型页版本卡分 `Precio desde`（含金融补贴）与 `Precio lista`，取 Precio lista；17 车系 46 版本**）✅",
+     "srcLine": 89,
+     "sha256": "28968606bba34948fc7dc84286cee843b459bcc6f7ed928da32d9864ef0b7e23"
+    },
+    {
+     "title": "CUPRA CL（`www.cupraofficial.cl` + LMS 配置器：**5 车系 13 版本；取配置器 `public_price_civa`（含 IVA、未扣 bonos）；颜色加价版剔除**）✅",
+     "srcLine": 104,
+     "sha256": "99e3338f51ade7f7cff0de43751102c3899c8abc75e32bb0888645ed2663feb5"
+    },
+    {
+     "title": "SEAT CL（`www.seat.cl/quiero-un-seat/lista-de-precios`：**官方 Lista de precios；2 车系 2 版本；取 Precio Lista Sugerido**）✅",
+     "srcLine": 122,
+     "sha256": "34601777f5e0df285c9e9e94bf5ad493ff5ea2c3b7d9a0a21845502c8539d6a4"
+    },
+    {
+     "title": "Volvo CL（`www.volvocars.com/cl`：**Akamai 403 拦 curl/WebFetch；内建浏览器可开；8 车系 22 版本（level×Transmisión），全站不标价 → 22 条全 `官网无价格`**）⚠️ 无价格出表",
+     "srcLine": 134,
+     "sha256": "1ce80f22b5741ad82ed8ed4613664ddbd24985c473b9b4ae6a90e5d09d14c262"
+    },
+    {
+     "title": "Subaru CL（`www.subaru.cl`：**curl 首页通、车型页 TLS 时断；内建浏览器读版本卡；取 `Precio Lista`，不取 `Precio de campaña`**）✅",
+     "srcLine": 157,
+     "sha256": "44fe9d3f4a10fef5db7801c3245d1c7ee5d458efa83ce30453cf48ab715fbbde"
+    },
+    {
+     "title": "KGM（原 SsangYong）CL（`ssangyong.cl` → `www.kgmauto.cl`：**WP 车型页内嵌 VersionsCarousel JSON；取 `priceReal`，不取 `priceLabel`；Musso 必须按 `modelLabel` 分 Large/Short**）✅",
+     "srcLine": 171,
+     "sha256": "eae8f08a6e7d1cbbd757b962b631aaf7fc332000329f89bd7ed515eeb0a87f43"
+    },
+    {
+     "title": "Škoda CL（`www.skoda.cl`：**车系全集以 `cotizadoronline.cl/skoda` 配置器为准；价格取车型页 `Precio Lista`，不取 Bono 后价**）✅",
+     "srcLine": 186,
+     "sha256": "eea059e22dd8f59dbfc89c7932b66daebb8f68497cdcf7f3a8916545566b7b3e"
+    },
+    {
+     "title": "Shineray / SWM CL（`www.shineraychile.cl`：**官网 MODELOS/配置器只列 6 个商用车；SWM G03F/G05 仅存直达页，按下架标「是」**）✅",
+     "srcLine": 201,
+     "sha256": "67bc8dd4d27311aac15ce461d7e63bf7b3e7b244d51bbf8d20a9c646b9f76a78"
+    },
+    {
+     "title": "GWM CL（`www.gwm.cl`：**与 Changan/Subaru 同款 Inchcape `passenger-vehicles` 组件；16 车系 50 版本；取 `Precio lista`（含 IVA），不取 `Precio desde`**）✅",
+     "srcLine": 217,
+     "sha256": "fd0dbfbd41bbbd596960e5e365f4c6734dadf5eb83e8251345f7dc9b7c640794"
+    },
+    {
+     "title": "Changan CL（`www.changan.cl`：**TLS 仅内建浏览器可开；Changan/Deepal/Avatr 20 车型页 / 22 车型名 / 47 版本；取 `Precio Lista`，不取 `Precio desde`**）✅",
+     "srcLine": 232,
+     "sha256": "7e29323204f0aca3880ab6e5a76826dd4f389a2a98c991a96cfea32c3f551f2f"
+    },
+    {
+     "title": "Dongfeng CL（`dongfeng.cl`：**Tattersall 经销商站；DF212 4 个版本；价格标 `+ IVA`（未税）**）✅",
+     "srcLine": 247,
+     "sha256": "255007ac06b9a466971fa83787e48eb3b91861c84712278fefe2b2128f0cfb4f"
+    },
+    {
+     "title": "Chevrolet CL（`www.chevrolet.cl`：**TLS 仅内建浏览器可开；26 车型 53 版本；乘用车 `Desde` 含税，皮卡/卡车 `+ IVA` 未税**）✅",
+     "srcLine": 261,
+     "sha256": "68bc403cd559305c8d3776513c4f76c5a63ad6ef73e8a1196c0d9c0939626fa7"
+    },
+    {
+     "title": "Citroën CL（`www.citroen.cl`：**Stellantis；cotiza 页同时给 `Precio de lista` 与 `Precio promocional`，取 Lista；10 车型 22 版本**）✅",
+     "srcLine": 278,
+     "sha256": "94578505d9ce2157d982f0a0f45476cd82a3082bab04478cf047cf96bb203b68"
     }
    ]
   },
@@ -1380,5 +1488,9 @@
     }
    ]
   }
+ },
+ "debt": {
+  "noMeasured": 53,
+  "noSource": 27
  }
 }
