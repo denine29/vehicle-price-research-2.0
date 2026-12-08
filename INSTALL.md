@@ -33,10 +33,12 @@ cp -r vehicle-price-research ~/.claude/skills/
 |---|---|
 | 官网型号名称 | **发动机/动力必须并入此列**，用官网原始写法（`4*4` 不写 `4x4`） |
 | 年款 | 官网把年份绑定到具体车辆/版本/价格就写（`MY` / `Model Year`、俄语 `год выпуска` / `2026 г.в.`、价目表年份列等）；小数模型年按原值照写；没标写「官网无年款」，**严禁推断** |
-| 官网MSRP | 按市场原生千分位（欧元 `28.220,00` / 美元英镑 `102,700` / 挪威俄罗斯 `630 500`），**不带货币符号**，单元格**文本格式** |
-| 燃油分类 | 英文原名：`Gasoline` `Diesel` `MHEV` `HEV` `PHEV` `BEV` `FCV` `LPG` `Dual Fuel` `REEV` |
+| 官网MSRP | 按市场原生千分位（欧元 `28.220,00` / 美元英镑 `102,700` / 挪威俄罗斯 `630 500` / 智利 `13.990.000`），**不带货币符号**，单元格**文本格式**；只允许「数字 / 纯数字格式串 / `官网无价格` 或 `未核实`」，带数字的说明文字会被生成器拒绝 |
+| 燃油分类 | 英文原名：`Gasoline` `Diesel` `MHEV` `HEV` `PHEV` `BEV` `FCV` `LPG` `CNG` `Dual Fuel` `REEV`；判不出写 `未标注` |
 
 ⚠ 官网写 "Hybrid" 不等于 HEV：48V 轻混 → **MHEV**；插电 → **PHEV**。
+⚠ **CNG ≠ LPG**：纯压缩天然气写 `CNG`，「汽油 + 燃气」两套燃料写 `Dual Fuel`。
+⚠ **成品里不能有隐藏行**：隐藏行仍会被 pandas / openpyxl 读出来，`verify_xlsx` / `verify_dir` 直接 FAIL。
 
 ## 三条最常踩的坑
 
@@ -62,12 +64,15 @@ vehicle-price-research/
     ├── triage.py                 同上的 Python 版（需 python3 + openssl）
     ├── fetch_pdf.py             Akamai 拦 PDF 的破封脚本（先 ctx.request.get，再回退浏览器内 fetch）
     ├── write_xlsx.js            ★ 唯一生成器：8 列 + 副表（exceljs 已内置在 scripts/node_modules）
-    ├── selftest.js              ★ 生成器自测（9 组夹具，不需要 exceljs/网络）：`node selftest.js`
-    ├── check_all.js             ★ 一条命令跑 selftest + check_sites（交付前闸门）
-    ├── update_sites_meta.js     ★ 知识库元信息同步（段数/品牌清单/_map.json 哈希，不动正文）
-    ├── check_sites.js           ★ 知识库一致性检查：`node check_sites.js`（索引/段数/围栏/哈希）
-    ├── verify_xlsx.js          ★ 成品回读校验（结构 + 年款/日期格式 + 与 rows.json 逐行比对）
-    ├── verify_dir.js           ★ 交付目录级校验（同品牌×市场多文件 / _vN / 重复交付）
+    ├── selftest.js              ★ 生成器自测（17 组夹具，不需要 exceljs/网络）：`node selftest.js`
+    ├── selftest_verify.js       ★ 校验器端到端自测（11 组：合规成品必 PASS，每种坏成品必 FAIL）
+    ├── selftest_gates.js        ★ 闸门自测（10 组：确认每条硬闸真的会报红）
+    ├── check_all.js             ★ 一条命令跑 selftest + selftest_verify + selftest_gates + check_sites（交付前闸门）
+    ├── sites_lib.js             知识库解析公共库（索引/段/哈希/证据欠账，供 check_sites 与 update_sites_meta 共用）
+    ├── update_sites_meta.js     ★ 知识库元信息同步（段数/品牌清单/_map.json 哈希，不动正文；支持 --measured / --accept-debt / --dry）
+    ├── check_sites.js           ★ 知识库一致性检查：`node check_sites.js`（索引/段数/围栏/哈希 + 证据欠账棘轮，不会空过）
+    ├── verify_xlsx.js          ★ 成品回读校验（结构 + 年款/日期格式 + 隐藏行硬闸 + 与 rows.json 逐行比对；价格/燃油另写一套，不复用生成器）
+    ├── verify_dir.js           ★ 交付目录级校验（同品牌×市场多文件 / _vN / 重复交付 / 隐藏行）
     ├── collect_year_evidence.js / build_year_basis.js / selftest_year_evidence.js  实验性年款工具（非稳定门槛）
     └── format_output.py         旧版生成器（单 sheet / 仅欧元），已被 write_xlsx.js 取代
 ```

@@ -1,6 +1,6 @@
 # vehicle-price-research
 
-> 知识库版本：2026-12-02 · 19 市场 / 205 段 · 交付前跑 `node scripts/check_all.js`（生成器自测 + 知识库一致性）
+> 知识库版本：2026-12-08 · 19 市场 / 223 段 · 交付前跑 `node scripts/check_all.js`（生成器自测 + 校验器自测 + 闸门自测 + 知识库一致性）
 
 「品牌 × 市场」官网 MSRP 采集 → 统一 8 列 XLSX（+ 年款依据副表）。
 
@@ -10,13 +10,21 @@
 2. 在 `references/sites.md` 定位**目标市场块 + 通用方法 + 止损判定**，不要整读索引。
 3. 按索引里的「详段」只读**对应市场文件** `references/sites/<market>.md`，不要整读、不要只看索引就动手。
 
-## 收工前（两个硬门槛，未通过不算完成）
+## 收工前（硬门槛，未通过不算完成）
 
 ```bash
-node scripts/selftest.js        # 生成器 9 组夹具，逐格比对
-node scripts/check_sites.js     # 知识库：索引↔市场文件的段数/覆盖/围栏/哈希
+node scripts/check_all.js       # 一条命令跑完四道闸：selftest / selftest_verify / selftest_gates / check_sites
 node scripts/verify_xlsx.js <xlsx> <rows.json> --basis year_basis.json --money euro --date YYYYMMDD  # 成品回读
-node scripts/verify_dir.js <交付目录>   # 目录级：同品牌×市场多文件 / _vN / 重复交付 / 年款·日期格式
+node scripts/verify_dir.js <交付目录>   # 目录级：同品牌×市场多文件 / _vN / 重复交付 / 年款·日期格式 / 隐藏行
+```
+
+单独跑某一闸：
+
+```bash
+node scripts/selftest.js         # 生成器 17 组夹具，逐格比对（含 CNG≠LPG、价格白名单、双年份拒绝）
+node scripts/selftest_verify.js  # 校验器端到端 11 组：合规成品必 PASS，每种坏成品必 FAIL
+node scripts/selftest_gates.js   # 闸门变异 10 组：确认每条硬闸真的会报红，不会空转
+node scripts/check_sites.js      # 知识库：索引↔市场文件的段数/覆盖/围栏/哈希 + 证据欠账棘轮
 ```
 
 交付前还要按 SKILL.md 第六节做**回读校验**（行数 / 8 列 / E 列 `@` / 冻结 / 筛选 / 逐行 0 差异）。
@@ -30,7 +38,7 @@ SKILL.md                主规则（格式 / 口径 / 流程 / 反爬 A–E / �
 references/sites.md     索引 + 通用方法 + 止损判定（按市场分段读）
 references/sites/*.md   分市场详段 + _map.json + _template.md
 references/year-evidence.md  实验性年款候选管线说明（非稳定门槛）
-scripts/                triage.js / write_xlsx.js / selftest.js / check_sites.js / update_sites_meta.js / verify_xlsx.js / verify_dir.js
+scripts/                triage.js / write_xlsx.js / selftest.js / selftest_verify.js / selftest_gates.js / check_all.js / sites_lib.js / check_sites.js / update_sites_meta.js / verify_xlsx.js / verify_dir.js
 scripts/*year_evidence.js / build_year_basis.js  实验性年款工具（非稳定门槛）
 examples/               13 份真实交付样例（6 份现行规范 + 7 份 legacy）+ README
 ```
