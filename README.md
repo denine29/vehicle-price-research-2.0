@@ -1,6 +1,6 @@
 # vehicle-price-research
 
-> 知识库版本：2026-12-02 · 19 市场 / 205 段 · 交付前跑 `node scripts/check_all.js`（生成器自测 + 知识库一致性）
+> 知识库版本：2026-12-08 · 20 市场 / 207 段 · 交付前跑 `node scripts/check_all.js`（生成器自测 + 知识库一致性）
 
 「品牌 × 市场」官网 MSRP 采集 → 统一 8 列 XLSX（+ 年款依据副表）。
 

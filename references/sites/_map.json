@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-08",
  "source": "references/sites.md",
  "markets": {
   "ar": {
@@ -1163,6 +1163,26 @@
      "title": "McLaren（全球含 TH `www.mclaren.com/cars/gl_en/...`：站点全通，但**配置器价格被显式关闭**）❌",
      "srcLine": 252,
      "sha256": "72c4620e2acdf105bc139155331ec70f1c078e78537d462f9a246b2f37284693"
+    }
+   ]
+  },
+  "tr": {
+   "file": "sites/tr.md",
+   "count": 2,
+   "brands": [
+    "Audi",
+    "Porsche"
+   ],
+   "sections": [
+    {
+     "title": "Audi（TR 土耳其 `fiyatlistesi.audi.com.tr`：官方价格表微站，版本级价只能 POST 取）✅",
+     "srcLine": 9,
+     "sha256": "64a554f0635912916ddcd47740c2d32a807e4f1102299c2d8e0005e76341bcd1"
+    },
+    {
+     "title": "Porsche（TR 土耳其 `www.porsche.com.tr`：站内价格只在《Fiyat Listesi》一张页，税价拆分藏在每行 `data-details`；纯电另有配置器 loaderData base 价）✅",
+     "srcLine": 29,
+     "sha256": "c4f639ac402e3e1dd9bb93982af23d597553c733cecb4cf22ad5115869e80af1"
     }
    ]
   },

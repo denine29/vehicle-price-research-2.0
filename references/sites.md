@@ -350,6 +350,15 @@
 
 > 详段：sites/ru.md（22 段）
 
+### 土耳其 TR
+
+| 品牌 | 结论 | 数据源 / 一句话方法 |
+|---|---|---|
+| Porsche | ✅ | 站内唯一 TRY 价页 = `www.porsche.com.tr/fiyat-listesi`（10 表 65 行，每行 `data-details` 给 Net/ÖTV/KDV/Trafik+Tescil 拆分，`₺` 是 `&#x20BA;` 实体；生效日 01.09.2026）；`/tum-modeller` 自报「86 Model varyantı mevcut」→ 去重 84 型号；价目表缺的 9 个 Taycan 纯电版用 **`configurator.porsche.com/tr-TR/mode/model/<码>` 的 loaderData `prices.main.base`** 补价（只有浏览器能取，代理 curl = AWS WAF 405；燃油/插混 `prices=null`，无价格生效日、只有 `checkDate`）；余 10 个记 `官网无价格`；年款优先 `catalog.modelYear`（17 码全 2027、718=2025）再 compare；`compare.porsche.com` 比站内高 0,32…11,59% 已定性为「配置器默认选装 − Trafik+Tescil」（`prices.total` == compare 价 12/12），故只进价差表；出表 3 张（官网价 84 + 年款依据 7 组 + 价差表 33）；BEV 33 · Gasoline 27 · PHEV 17 · MHEV 7 |
+| Audi | ✅ | `fiyatlistesi.audi.com.tr/2026/<车系码>` 官方价目表微站；首屏只渲染默认版本，其余版本必须 `POST /Home/SubModel`（`subModelId` + `__RequestVerificationToken` + 同会话 cookie，需境外代理）；2026 表 **14 车系 / 72 版本**；MSRP 取 `Tavsiye Edilen Anahtar Teslim Fiyatı`（Net+ÖTV+KDV+MTV+登记费，不含交通保险）；Gasoline 27 · BEV 18 · MHEV 11 · Diesel 10 · PHEV 6 |
+
+> 详段：sites/tr.md（2 段）
+
 ### 新西兰 NZ / 菲律宾 PH / 全球
 
 | 品牌 | 结论 | 数据源 / 一句话方法 |
